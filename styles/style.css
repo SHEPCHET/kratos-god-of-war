@@ -1,0 +1,17 @@
+/* Базовые стили страницы. */
+:root {
+  color-scheme: dark;
+  font-family: sans-serif;
+  color: #edf2f5;
+  background-color: #0b1119;
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  max-width: 1160px;
+  margin-inline: auto;
+  padding: 24px;
+}
