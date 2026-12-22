@@ -1,24 +1,627 @@
-/* Базовые стили страницы. */
+/* Шрифты и переменные палитры «Ледяной туман». */
+@font-face {
+  font-family: "Manrope";
+  src: url("../assets/fonts/Manrope.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Oswald";
+  src: url("../assets/fonts/Oswald.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 200 700;
+  font-display: swap;
+}
+
 :root {
   color-scheme: dark;
-  font-family: sans-serif;
-  color: #edf2f5;
-  background-color: #0b1119;
+  --color-background: #0b1119;
+  --color-surface: #182635;
+  --color-accent: #9ac7df;
+  --color-text: #edf2f5;
+  --color-muted: #a9b7c4;
+  --color-error: #f19b9b;
+  --font-body: "Manrope", sans-serif;
+  --font-heading: "Oswald", sans-serif;
+  --content-width: 1120px;
+  --radius: 4px;
+  --space-section: 80px;
+  --space-content: 32px;
+}
+
+/* Общие элементы и доступность с клавиатуры. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
 body {
   margin: 0;
+  background: var(--color-background);
+  color: var(--color-text);
+  font: 400 16px / 26px var(--font-body);
 }
 
-/* Общие ограничения ширины для базовой HTML-разметки. */
-.container {
-  max-width: 1160px;
-  margin-inline: auto;
-  padding: 24px;
+h1, h2, h3, p, figure, dl, dd {
+  margin: 0;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+}
+
+h3 {
+  font-size: 40px;
+  line-height: 48px;
 }
 
 img {
   display: block;
   max-width: 100%;
   height: auto;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 4px;
+}
+
+button, input, textarea {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 5px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+[id] {
+  scroll-margin-top: 24px;
+}
+
+.container {
+  width: min(var(--content-width), calc(100% - 64px));
+  margin-inline: auto;
+}
+
+.skip-link {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 10;
+  padding: 12px 24px;
+  transform: translateY(-160%);
+  border-radius: var(--radius);
+  background: var(--color-accent);
+  color: var(--color-background);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.button {
+  display: inline-flex;
+  min-height: 60px;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 24px;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  background: var(--color-accent);
+  color: var(--color-background);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.button:hover {
+  background: var(--color-text);
+}
+
+.button:active {
+  background: var(--color-muted);
+}
+
+.button--secondary {
+  border-color: var(--color-muted);
+  background: transparent;
+  color: var(--color-text);
+}
+
+.button--secondary:hover {
+  border-color: var(--color-accent);
+  background: var(--color-surface);
+}
+
+.button--secondary:active {
+  background: var(--color-background);
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.button:disabled:hover {
+  background: var(--color-accent);
+}
+
+.eyebrow {
+  color: var(--color-accent);
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.section {
+  padding-block: var(--space-section);
+}
+
+.section > .container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-content);
+}
+
+.section__title {
+  font-size: 40px;
+  line-height: 48px;
+}
+
+.section__intro {
+  color: var(--color-muted);
+  font-size: 18px;
+  line-height: 30px;
+}
+
+/* Главный экран и навигация. */
+.hero {
+  position: relative;
+  min-height: 900px;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.hero__poster,
+.hero::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+
+.hero__poster {
+  object-fit: cover;
+  object-position: center;
+}
+
+.hero::after {
+  content: "";
+  background: linear-gradient(90deg, rgb(11 17 25 / 28%), var(--color-background));
+}
+
+.hero__container {
+  min-height: 900px;
+  padding-bottom: 48px;
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-block: 24px;
+}
+
+.brand {
+  display: inline-flex;
+  flex-direction: column;
+  text-decoration: none;
+  font: 600 24px / 32px var(--font-heading);
+}
+
+.brand__subtitle {
+  color: var(--color-muted);
+  font: 400 14px / 22px var(--font-body);
+}
+
+.site-nav__list {
+  display: flex;
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-nav__link {
+  display: block;
+  min-width: 106px;
+  padding: 12px;
+  text-align: center;
+  text-decoration: none;
+}
+
+.site-nav__link:hover,
+.site-footer__sources a:hover {
+  color: var(--color-accent);
+}
+
+.hero__content {
+  display: flex;
+  width: 640px;
+  max-width: 100%;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  padding-top: 190px;
+}
+
+.hero__title {
+  font-size: 80px;
+  line-height: 88px;
+}
+
+.hero__tagline {
+  font: 600 32px / 40px var(--font-heading);
+}
+
+.hero__description {
+  color: var(--color-muted);
+  font-size: 18px;
+  line-height: 30px;
+}
+
+.hero__content .button {
+  width: 260px;
+}
+
+.hero__note {
+  margin-top: 48px;
+  color: var(--color-muted);
+  font-size: 14px;
+  line-height: 22px;
+}
+
+/* Карточка персонажа. Якоря позволяют выбрать эпоху без JavaScript. */
+.character__switcher {
+  display: flex;
+  gap: 12px;
+}
+
+.character__switcher .button {
+  min-width: 180px;
+}
+
+.character__profile {
+  display: grid;
+  grid-template-columns: 460px minmax(0, 1fr);
+  align-items: start;
+  gap: 40px;
+}
+
+#greek-profile {
+  display: none;
+}
+
+.character:has(#greek-profile:target) #greek-profile {
+  display: grid;
+}
+
+.character:has(#greek-profile:target) #norse-profile {
+  display: none;
+}
+
+.character:has(#greek-profile:target) [data-era="greek"] {
+  border-color: transparent;
+  background: var(--color-accent);
+  color: var(--color-background);
+}
+
+.character:has(#greek-profile:target) [data-era="norse"] {
+  border-color: var(--color-muted);
+  background: transparent;
+  color: var(--color-text);
+}
+
+.character__portrait {
+  height: 520px;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+
+.character__portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.character__portrait--norse img {
+  width: 204.08%;
+  max-width: none;
+  object-position: left center;
+}
+
+.character__dossier {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.character__dossier > p:not(.eyebrow) {
+  color: var(--color-muted);
+}
+
+.character__facts {
+  display: grid;
+  gap: 20px;
+}
+
+.character__facts dt {
+  margin-bottom: 4px;
+  color: var(--color-muted);
+  font-size: 14px;
+  line-height: 22px;
+}
+
+/* Биография и информационные карточки. */
+.biography__content {
+  display: grid;
+  grid-template-columns: 403px minmax(0, 1fr);
+  gap: 32px;
+}
+
+.biography__summary {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.biography__summary p {
+  color: var(--color-muted);
+}
+
+.biography__timeline {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fact-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 24px;
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+
+.fact-card__eyebrow {
+  color: var(--color-accent);
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.fact-card__title {
+  font-size: 24px;
+  line-height: 32px;
+}
+
+.fact-card__text {
+  color: var(--color-muted);
+}
+
+/* Окружение и оружие. */
+.entourage__scene img {
+  width: 100%;
+  height: 420px;
+  border-radius: var(--radius);
+  object-fit: cover;
+}
+
+.entourage__scene figcaption {
+  margin-top: 12px;
+  color: var(--color-muted);
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.entourage__cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.weapons__cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+/* Галерея. */
+.gallery__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gallery__link {
+  display: block;
+  text-decoration: none;
+}
+
+.gallery__figure {
+  overflow: hidden;
+}
+
+.gallery__image {
+  width: 100%;
+  height: 224px;
+  border-radius: var(--radius);
+  object-fit: cover;
+}
+
+.gallery__image--atreus {
+  width: 200%;
+  max-width: none;
+  object-fit: fill;
+  object-position: left center;
+  clip-path: inset(0 50% 0 0 round var(--radius));
+}
+
+.gallery__image--freya {
+  object-fit: contain;
+}
+
+.gallery__caption {
+  margin-top: 12px;
+}
+
+.gallery__link:hover .gallery__caption {
+  color: var(--color-accent);
+}
+
+.gallery__trailer {
+  width: 260px;
+}
+
+/* Обратная связь. */
+.contact {
+  background: var(--color-surface);
+}
+
+.contact__content {
+  display: grid;
+  grid-template-columns: 403px minmax(0, 1fr);
+  gap: 48px;
+}
+
+.contact__description {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.contact__description p {
+  color: var(--color-muted);
+}
+
+.contact__description p:last-child {
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.feedback-form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.form-field {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-field__label,
+.form-field__help,
+.feedback-form__consent,
+.feedback-form__status {
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.form-field__input {
+  width: 100%;
+  min-height: 60px;
+  padding: 16px;
+  border: 1px solid var(--color-muted);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--color-text);
+}
+
+.form-field__input::placeholder {
+  color: var(--color-muted);
+  opacity: 1;
+}
+
+.form-field__input:focus {
+  border-color: var(--color-accent);
+}
+
+.form-field__input--textarea {
+  height: 120px;
+  resize: vertical;
+}
+
+.form-field__help,
+.feedback-form__consent {
+  color: var(--color-muted);
+}
+
+.feedback-form__status:empty {
+  display: none;
+}
+
+.feedback-form__submit {
+  width: 280px;
+}
+
+/* Подвал и источники. */
+.site-footer {
+  padding-block: var(--space-section);
+}
+
+.site-footer > .container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.site-footer__copyright {
+  color: var(--color-muted);
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.site-footer__sources ul {
+  display: flex;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-footer__sources a {
+  display: block;
+  width: 220px;
+  padding: 12px;
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.site-footer .button {
+  width: 180px;
 }
