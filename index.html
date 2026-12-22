@@ -3,14 +3,350 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="История Кратоса, его союзники, оружие и образ в God of War (2018). Знакомство с героем перед God of War Ragnarök без спойлеров её сюжета."
+    />
     <title>Кратос: история и образ в God of War</title>
     <link rel="stylesheet" href="styles/style.css" />
     <link rel="stylesheet" href="styles/responsive.css" />
     <script src="scripts/script.js" defer></script>
   </head>
   <body>
-    <main>
-      <h1>Кратос</h1>
+    <a class="skip-link" href="#main-content">Перейти к содержимому</a>
+
+    <header class="hero" id="top" aria-labelledby="hero-title">
+      <img
+        class="hero__poster"
+        src="assets/images/hero.webp"
+        alt=""
+        width="1600"
+        height="900"
+        fetchpriority="high"
+      />
+      <div class="container hero__container">
+        <div class="site-header">
+          <a class="brand" href="#top" aria-label="Кратос: на главную">
+            <span class="brand__name">KRATOS</span>
+            <span class="brand__subtitle">GOD OF WAR / 2018</span>
+          </a>
+          <nav class="site-nav" id="primary-navigation" aria-label="Главная навигация">
+            <ul class="site-nav__list">
+              <li><a class="site-nav__link" href="#biography">Биография</a></li>
+              <li><a class="site-nav__link" href="#entourage">Окружение</a></li>
+              <li><a class="site-nav__link" href="#gallery">Галерея</a></li>
+              <li><a class="site-nav__link" href="#contact">Связаться</a></li>
+            </ul>
+          </nav>
+          <button
+            class="button button--secondary site-header__menu-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="primary-navigation"
+            data-menu-toggle
+            hidden
+          >
+            Меню
+          </button>
+        </div>
+
+        <div class="hero__content">
+          <p class="eyebrow">ПРИЗРАК СПАРТЫ. НОВЫЙ ПУТЬ.</p>
+          <h1 class="hero__title" id="hero-title">КРАТОС</h1>
+          <p class="hero__tagline">За яростью скрывается история.</p>
+          <p class="hero__description">
+            Познакомьтесь с прошлым спартанца и его жизнью в северных землях
+            перед путешествием в Ragnarök.
+          </p>
+          <a class="button" href="#character">Начать путешествие</a>
+        </div>
+        <p class="hero__note">GOD OF WAR (2018)<br />Без сюжетных спойлеров Ragnarök</p>
+      </div>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+      <section class="section character" id="character" aria-labelledby="character-title">
+        <div class="container">
+          <p class="eyebrow">01 / GOD OF WAR</p>
+          <h2 class="section__title" id="character-title">Бог войны. Человек. Отец.</h2>
+          <p class="section__intro">
+            Два облика, одна история. Выберите эпоху, чтобы увидеть, как изменился Кратос.
+          </p>
+          <nav class="character__switcher" aria-label="Эпоха Кратоса">
+            <a class="button" href="#norse-profile" data-era="norse">Север / 2018</a>
+            <a class="button button--secondary" href="#greek-profile" data-era="greek">Греция</a>
+          </nav>
+
+          <article class="character__profile" id="norse-profile" aria-labelledby="norse-title">
+            <div class="character__portrait character__portrait--norse">
+              <img src="assets/images/norse.webp" alt="Кратос с бородой и Левиафаном в God of War (2018)" width="1200" height="760" loading="lazy" />
+            </div>
+            <div class="character__dossier">
+              <p class="eyebrow">БОГ. ВОИН. ОТЕЦ.</p>
+              <h3 id="norse-title">Прошлое не отпускает. Но путь можно изменить.</h3>
+              <p>
+                В северных землях Кратос пытается начать заново. Теперь ему предстоит
+                не только защитить сына, но и научить его быть лучше.
+              </p>
+              <dl class="character__facts">
+                <div><dt>Происхождение</dt><dd>Спарта, Древняя Греция</dd></div>
+                <div><dt>Облик</dt><dd>Борода, красная татуировка</dd></div>
+                <div><dt>Оружие</dt><dd>Левиафан, Клинки Хаоса</dd></div>
+                <div><dt>Семья</dt><dd>Атрей, сын</dd></div>
+              </dl>
+            </div>
+          </article>
+
+          <article class="character__profile" id="greek-profile" aria-labelledby="greek-title">
+            <div class="character__portrait character__portrait--greek">
+              <img src="assets/images/greek.webp" alt="Кратос греческой эпохи с Клинками Хаоса" width="800" height="840" loading="lazy" />
+            </div>
+            <div class="character__dossier">
+              <p class="eyebrow">ПРИЗРАК СПАРТЫ</p>
+              <h3 id="greek-title">Ярость, изменившая судьбу Олимпа.</h3>
+              <p>
+                Спартанский воин заключил сделку с Аресом. Потеря семьи и предательство
+                богов превратили его жизнь в путь мести.
+              </p>
+              <dl class="character__facts">
+                <div><dt>Происхождение</dt><dd>Спарта, Древняя Греция</dd></div>
+                <div><dt>Облик</dt><dd>Красная татуировка, пепельная кожа</dd></div>
+                <div><dt>Оружие</dt><dd>Клинки Хаоса</dd></div>
+                <div><dt>Известен как</dt><dd>Призрак Спарты</dd></div>
+              </dl>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section biography" id="biography" aria-labelledby="biography-title">
+        <div class="container">
+          <p class="eyebrow">02 / GOD OF WAR</p>
+          <h2 class="section__title" id="biography-title">Из Спарты в Мидгард</h2>
+          <p class="section__intro">Путь, который начался с ярости и привёл к ответственности.</p>
+          <div class="biography__content">
+            <div class="biography__summary">
+              <h3>Прошлое нельзя оставить позади.</h3>
+              <p>
+                В греческих землях Кратос был спартанским воином и слугой Ареса.
+                После гибели семьи он обратился против богов Олимпа.
+              </p>
+              <p>
+                В игре 2018 года его главная задача меняется: исполнить последнюю волю
+                Фэй и провести Атрея через опасный мир, не передав ему собственную ненависть.
+              </p>
+            </div>
+            <ol class="biography__timeline">
+              <li class="biography__step fact-card">
+                <p class="fact-card__eyebrow">01 / СПАРТА</p>
+                <h3 class="fact-card__title">Воин и сделка</h3>
+                <p class="fact-card__text">В отчаянной битве Кратос обращается к Аресу. Сила бога войны приходит вместе с тяжёлой ценой.</p>
+              </li>
+              <li class="biography__step fact-card">
+                <p class="fact-card__eyebrow">02 / ГРЕЦИЯ</p>
+                <h3 class="fact-card__title">Призрак Спарты</h3>
+                <p class="fact-card__text">Пепел семьи становится частью его кожи. Поиск искупления постепенно сменяется местью богам.</p>
+              </li>
+              <li class="biography__step fact-card">
+                <p class="fact-card__eyebrow">03 / СЕВЕРНЫЕ ЗЕМЛИ</p>
+                <h3 class="fact-card__title">Попытка начать заново</h3>
+                <p class="fact-card__text">Кратос покидает Грецию, создаёт семью и старается скрыть от сына своё прошлое.</p>
+              </li>
+              <li class="biography__step fact-card">
+                <p class="fact-card__eyebrow">04 / GOD OF WAR (2018)</p>
+                <h3 class="fact-card__title">Путешествие отца и сына</h3>
+                <p class="fact-card__text">После смерти Фэй Кратос и Атрей отправляются развеять её прах. Их путь меняет отношения между ними.</p>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <section class="section entourage" id="entourage" aria-labelledby="entourage-title">
+        <div class="container">
+          <p class="eyebrow">03 / GOD OF WAR</p>
+          <h2 class="section__title" id="entourage-title">Те, кто рядом</h2>
+          <p class="section__intro">Союзники, которые помогают Кратосу увидеть мир иначе.</p>
+          <figure class="entourage__scene">
+            <img src="assets/images/boat.webp" alt="Кратос и Атрей плывут в лодке по озеру Девяти" width="1600" height="900" loading="lazy" />
+            <figcaption>Кратос и Атрей: путь по озеру Девяти. God of War (2018).</figcaption>
+          </figure>
+          <div class="entourage__cards">
+            <article class="fact-card">
+              <p class="fact-card__eyebrow">АТРЕЙ</p>
+              <h3 class="fact-card__title">Сын и спутник</h3>
+              <p class="fact-card__text">Любознательный и чуткий. Его вопросы заставляют Кратоса говорить о том, что он привык скрывать.</p>
+            </article>
+            <article class="fact-card">
+              <p class="fact-card__eyebrow">МИМИР</p>
+              <h3 class="fact-card__title">Проводник по мирам</h3>
+              <p class="fact-card__text">Знаток историй и северных богов. Помогает путешественникам разобраться в новом мире.</p>
+            </article>
+            <article class="fact-card">
+              <p class="fact-card__eyebrow">ФРЕЙЯ</p>
+              <h3 class="fact-card__title">Союзница в Мидгарде</h3>
+              <p class="fact-card__text">Владеет магией и знает северные земли. Помогает Кратосу и Атрею в трудный момент.</p>
+            </article>
+            <article class="fact-card">
+              <p class="fact-card__eyebrow">БРОК И СИНДРИ</p>
+              <h3 class="fact-card__title">Братья-кузнецы</h3>
+              <p class="fact-card__text">Создатели Левиафана. Улучшают снаряжение и сопровождают путь отца и сына своими советами.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section weapons" id="weapons" aria-labelledby="weapons-title">
+        <div class="container">
+          <p class="eyebrow">04 / GOD OF WAR</p>
+          <h2 class="section__title" id="weapons-title">Сила под контролем</h2>
+          <p class="section__intro">Оружие меняется. Главное испытание остаётся внутри.</p>
+          <div class="weapons__cards">
+            <article class="fact-card">
+              <p class="fact-card__eyebrow">01 / ЛЁД</p>
+              <h3 class="fact-card__title">Левиафан</h3>
+              <p class="fact-card__text">Боевой топор, созданный Броком и Синдри. Возвращается в руку Кратоса после броска и помогает преодолевать препятствия.</p>
+            </article>
+            <article class="fact-card">
+              <p class="fact-card__eyebrow">02 / ОГОНЬ</p>
+              <h3 class="fact-card__title">Клинки Хаоса</h3>
+              <p class="fact-card__text">Оружие на цепях, связанное с греческим прошлым героя. Напоминает о силе и цене, которую он за неё заплатил.</p>
+            </article>
+            <article class="fact-card">
+              <p class="fact-card__eyebrow">03 / ЯРОСТЬ</p>
+              <h3 class="fact-card__title">Спартанская ярость</h3>
+              <p class="fact-card__text">Всплеск силы в ближнем бою. Кратосу приходится учиться управлять ею, чтобы не потерять себя.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section gallery" id="gallery" aria-labelledby="gallery-title">
+        <div class="container">
+          <p class="eyebrow">05 / GOD OF WAR</p>
+          <h2 class="section__title" id="gallery-title">Мир за пределами легенды</h2>
+          <p class="section__intro">Игровые сцены и официальные арты. Нажмите на изображение, чтобы рассмотреть его.</p>
+          <ul class="gallery__list">
+            <li class="gallery__item">
+              <a class="gallery__link" href="assets/images/boat.webp" data-gallery-item="0">
+                <figure class="gallery__figure">
+                  <img class="gallery__image" src="assets/images/boat.webp" alt="Кратос и Атрей в лодке" width="1600" height="900" loading="lazy" />
+                  <figcaption class="gallery__caption">По озеру Девяти</figcaption>
+                </figure>
+              </a>
+            </li>
+            <li class="gallery__item">
+              <a class="gallery__link" href="assets/images/mountains.webp" data-gallery-item="1">
+                <figure class="gallery__figure">
+                  <img class="gallery__image" src="assets/images/mountains.webp" alt="Кратос и Атрей перед заснеженными горами" width="1600" height="900" loading="lazy" />
+                  <figcaption class="gallery__caption">Северные вершины</figcaption>
+                </figure>
+              </a>
+            </li>
+            <li class="gallery__item">
+              <a class="gallery__link" href="assets/images/battle.webp" data-gallery-item="2">
+                <figure class="gallery__figure">
+                  <img class="gallery__image" src="assets/images/battle.webp" alt="Кратос против тролля с каменной колонной" width="1600" height="900" loading="lazy" />
+                  <figcaption class="gallery__caption">Лицом к великану</figcaption>
+                </figure>
+              </a>
+            </li>
+            <li class="gallery__item">
+              <a class="gallery__link" href="assets/images/serpent.webp" data-gallery-item="3">
+                <figure class="gallery__figure">
+                  <img class="gallery__image" src="assets/images/serpent.webp" alt="Кратос и Атрей перед огромным Мировым змеем" width="1600" height="900" loading="lazy" />
+                  <figcaption class="gallery__caption">Мировой змей</figcaption>
+                </figure>
+              </a>
+            </li>
+            <li class="gallery__item">
+              <a class="gallery__link" href="assets/images/atreus.webp" data-gallery-item="4">
+                <figure class="gallery__figure">
+                  <img class="gallery__image gallery__image--atreus" src="assets/images/atreus.webp" alt="Атрей с луком и колчаном стрел" width="1200" height="810" loading="lazy" />
+                  <figcaption class="gallery__caption">Атрей: спутник и сын</figcaption>
+                </figure>
+              </a>
+            </li>
+            <li class="gallery__item">
+              <a class="gallery__link" href="assets/images/freya.webp" data-gallery-item="5">
+                <figure class="gallery__figure">
+                  <img class="gallery__image gallery__image--freya" src="assets/images/freya.webp" alt="Фрейя в полный рост" width="835" height="1600" loading="lazy" />
+                  <figcaption class="gallery__caption">Фрейя: магия Мидгарда</figcaption>
+                </figure>
+              </a>
+            </li>
+          </ul>
+          <a class="button button--secondary gallery__trailer" href="https://www.playstation.com/en-us/games/god-of-war/#videos" target="_blank" rel="noopener noreferrer">Смотреть трейлер</a>
+        </div>
+      </section>
+
+      <section class="section contact" id="contact" aria-labelledby="contact-title">
+        <div class="container">
+          <p class="eyebrow">06 / GOD OF WAR</p>
+          <h2 class="section__title" id="contact-title">Есть что рассказать?</h2>
+          <p class="section__intro">Предложите материал, сообщите о неточности или поделитесь впечатлениями.</p>
+          <div class="contact__content">
+            <div class="contact__description">
+              <h3>Каждая история становится точнее благодаря деталям.</h3>
+              <p>Укажите адрес электронной почты, если хотите получить ответ. Все поля обязательны.</p>
+              <p>Форма предназначена для сообщений об учебном сайте. Не отправляйте пароли и другую конфиденциальную информацию.</p>
+            </div>
+            <form class="feedback-form" id="feedback-form" method="post" aria-labelledby="contact-title">
+              <div class="form-field">
+                <label class="form-field__label" for="feedback-name">Ваше имя</label>
+                <input class="form-field__input" id="feedback-name" name="name" type="text" placeholder="Как к вам обращаться" autocomplete="name" minlength="2" maxlength="80" required aria-describedby="name-help" />
+                <small class="form-field__help" id="name-help">От 2 до 80 символов</small>
+              </div>
+              <div class="form-field">
+                <label class="form-field__label" for="feedback-email">Электронная почта</label>
+                <input class="form-field__input" id="feedback-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" maxlength="254" required aria-describedby="email-help" />
+                <small class="form-field__help" id="email-help">На этот адрес придёт ответ</small>
+              </div>
+              <div class="form-field">
+                <label class="form-field__label" for="feedback-message">Сообщение</label>
+                <textarea class="form-field__input form-field__input--textarea" id="feedback-message" name="message" placeholder="Что вы хотите рассказать?" rows="5" minlength="10" maxlength="2000" required aria-describedby="message-help"></textarea>
+                <small class="form-field__help" id="message-help">От 10 до 2000 символов</small>
+              </div>
+              <p class="feedback-form__consent">Нажимая «Отправить», вы соглашаетесь на обработку указанных данных для ответа на сообщение.</p>
+              <p class="feedback-form__status" id="feedback-status" role="status" aria-live="polite"></p>
+              <button class="button feedback-form__submit" type="submit" disabled>Отправить сообщение</button>
+            </form>
+          </div>
+        </div>
+      </section>
     </main>
+
+    <footer class="site-footer" id="sources" aria-label="Источники и информация о сайте">
+      <div class="container">
+        <a class="brand" href="#top">KRATOS</a>
+        <p class="site-footer__copyright">
+          Неофициальный учебный сайт о персонаже God of War.<br />
+          Материалы принадлежат Sony Interactive Entertainment и Santa Monica Studio.
+        </p>
+        <nav class="site-footer__sources" aria-label="Источники материалов">
+          <ul>
+            <li><a href="https://www.playstation.com/en-us/games/god-of-war/" target="_blank" rel="noopener noreferrer">PlayStation</a></li>
+            <li><a href="https://godofwar.fandom.com/wiki/Kratos" target="_blank" rel="noopener noreferrer">God of War Wiki</a></li>
+            <li><a href="assets/images/sources.json">Авторы изображений</a></li>
+          </ul>
+        </nav>
+        <a class="button button--secondary" href="#top">К началу</a>
+      </div>
+    </footer>
+
+    <dialog class="lightbox" id="gallery-dialog" aria-labelledby="lightbox-title">
+      <div class="lightbox__header">
+        <h2 class="lightbox__title" id="lightbox-title">По озеру Девяти</h2>
+        <form method="dialog">
+          <button class="button button--secondary" type="submit">Закрыть</button>
+        </form>
+      </div>
+      <img class="lightbox__image" id="lightbox-image" src="assets/images/boat.webp" alt="Кратос и Атрей в лодке" width="1600" height="900" loading="lazy" />
+      <div class="lightbox__navigation">
+        <button class="button button--secondary" type="button" data-gallery-previous disabled>Предыдущее</button>
+        <output class="lightbox__counter" id="lightbox-counter" aria-live="polite">1 из 6</output>
+        <button class="button button--secondary" type="button" data-gallery-next disabled>Следующее</button>
+      </div>
+    </dialog>
   </body>
 </html>

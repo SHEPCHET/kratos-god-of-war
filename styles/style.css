@@ -10,8 +10,15 @@ body {
   margin: 0;
 }
 
-main {
+/* Общие ограничения ширины для базовой HTML-разметки. */
+.container {
   max-width: 1160px;
   margin-inline: auto;
   padding: 24px;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
 }
