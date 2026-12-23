@@ -10,8 +10,5 @@
   "liveServer.settings.host": "127.0.0.1",
   "liveServer.settings.root": "/",
   "liveServer.settings.donotShowInfoMsg": true,
-  "liveServer.settings.ignoreFiles": [
-    ".vscode/**",
-    ".git/**"
-  ]
+  "liveServer.settings.ignoreFiles": [".vscode/**", ".git/**"]
 }

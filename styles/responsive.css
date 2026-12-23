@@ -1,5 +1,5 @@
 /* Планшет: макет 834 px и промежуточные размеры. */
-@media (max-width: 1100px) {
+@media (width <= 1100px) {
   :root {
     --space-section: 64px;
   }
@@ -134,7 +134,7 @@
 }
 
 /* Телефон: макет 390 px, включая небольшие экраны от 320 px. */
-@media (max-width: 700px) {
+@media (width <= 700px) {
   :root {
     --space-section: 48px;
   }
@@ -181,10 +181,10 @@
     line-height: 32px;
   }
 
-  .hero__content .button,
+  .hero__start,
   .gallery__trailer,
   .feedback-form__submit,
-  .site-footer .button {
+  .site-footer__top {
     width: 100%;
   }
 
@@ -201,7 +201,7 @@
     line-height: 22px;
   }
 
-  .character__switcher .button {
+  .character__era {
     min-width: 0;
     flex: 1;
     padding-inline: 12px;

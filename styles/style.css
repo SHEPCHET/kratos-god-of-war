@@ -1,6 +1,6 @@
 /* Шрифты и переменные палитры «Ледяной туман». */
 @font-face {
-  font-family: "Manrope";
+  font-family: Manrope;
   src: url("../assets/fonts/Manrope.ttf") format("truetype");
   font-style: normal;
   font-weight: 200 800;
@@ -8,7 +8,7 @@
 }
 
 @font-face {
-  font-family: "Oswald";
+  font-family: Oswald;
   src: url("../assets/fonts/Oswald.ttf") format("truetype");
   font-style: normal;
   font-weight: 200 700;
@@ -17,6 +17,7 @@
 
 :root {
   color-scheme: dark;
+
   --color-background: #0b1119;
   --color-surface: #182635;
   --color-accent: #9ac7df;
@@ -25,6 +26,12 @@
   --color-error: #f19b9b;
   --font-body: "Manrope", sans-serif;
   --font-heading: "Oswald", sans-serif;
+  --font-size-body: 16px;
+  --line-height-body: 26px;
+  --font-size-caption: 14px;
+  --line-height-caption: 22px;
+  --font-size-title: 40px;
+  --line-height-title: 48px;
   --content-width: 1120px;
   --radius: 4px;
   --space-section: 80px;
@@ -42,21 +49,29 @@ body {
   margin: 0;
   background: var(--color-background);
   color: var(--color-text);
-  font: 400 16px / 26px var(--font-body);
+  font: 400 var(--font-size-body) / var(--line-height-body) var(--font-body);
 }
 
-h1, h2, h3, p, figure, dl, dd {
+h1,
+h2,
+h3,
+p,
+figure,
+dl,
+dd {
   margin: 0;
 }
 
-h1, h2, h3 {
+h1,
+h2,
+h3 {
   font-family: var(--font-heading);
   font-weight: 600;
 }
 
 h3 {
-  font-size: 40px;
-  line-height: 48px;
+  font-size: var(--font-size-title);
+  line-height: var(--line-height-title);
 }
 
 img {
@@ -70,7 +85,9 @@ a {
   text-underline-offset: 4px;
 }
 
-button, input, textarea {
+button,
+input,
+textarea {
   font: inherit;
 }
 
@@ -128,7 +145,10 @@ button, input, textarea {
   text-align: center;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease,
+    border-color 160ms ease;
 }
 
 .button:hover {
@@ -165,8 +185,8 @@ button, input, textarea {
 
 .eyebrow {
   color: var(--color-accent);
-  font-size: 14px;
-  line-height: 22px;
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-caption);
 }
 
 .section {
@@ -180,8 +200,8 @@ button, input, textarea {
 }
 
 .section__title {
-  font-size: 40px;
-  line-height: 48px;
+  font-size: var(--font-size-title);
+  line-height: var(--line-height-title);
 }
 
 .section__intro {
@@ -229,7 +249,8 @@ button, input, textarea {
 }
 
 .hero:has(.hero__video--ready)::after {
-  background: linear-gradient(90deg, rgb(11 17 25 / 78%), rgb(11 17 25 / 25%)),
+  background:
+    linear-gradient(90deg, rgb(11 17 25 / 78%), rgb(11 17 25 / 25%)),
     linear-gradient(rgb(29 57 83 / 40%), rgb(11 17 25 / 50%));
 }
 
@@ -278,8 +299,7 @@ button, input, textarea {
   text-decoration: none;
 }
 
-.site-nav__link:hover,
-.site-footer__sources a:hover {
+.site-nav__link:hover {
   color: var(--color-accent);
 }
 
@@ -308,7 +328,7 @@ button, input, textarea {
   line-height: 30px;
 }
 
-.hero__content .button {
+.hero__start {
   width: 260px;
 }
 
@@ -327,8 +347,8 @@ button, input, textarea {
 
 .hero__note {
   color: var(--color-muted);
-  font-size: 14px;
-  line-height: 22px;
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-caption);
 }
 
 /* Карточка персонажа. Якоря позволяют выбрать эпоху без JavaScript. */
@@ -337,7 +357,7 @@ button, input, textarea {
   gap: 12px;
 }
 
-.character__switcher .button {
+.character__era {
   min-width: 180px;
 }
 
@@ -397,7 +417,7 @@ button, input, textarea {
   gap: 20px;
 }
 
-.character__dossier > p:not(.eyebrow) {
+.character__description {
   color: var(--color-muted);
 }
 
@@ -409,8 +429,8 @@ button, input, textarea {
 .character__facts dt {
   margin-bottom: 4px;
   color: var(--color-muted);
-  font-size: 14px;
-  line-height: 22px;
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-caption);
 }
 
 /* Биография и информационные карточки. */
@@ -451,8 +471,8 @@ button, input, textarea {
 
 .fact-card__eyebrow {
   color: var(--color-accent);
-  font-size: 14px;
-  line-height: 22px;
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-caption);
 }
 
 .fact-card__title {
@@ -475,8 +495,8 @@ button, input, textarea {
 .entourage__scene figcaption {
   margin-top: 12px;
   color: var(--color-muted);
-  font-size: 14px;
-  line-height: 22px;
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-caption);
 }
 
 .entourage__cards {
@@ -564,8 +584,8 @@ button, input, textarea {
 }
 
 .contact__description p:last-child {
-  font-size: 14px;
-  line-height: 22px;
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-caption);
 }
 
 .feedback-form {
@@ -586,8 +606,8 @@ button, input, textarea {
 .form-field__help,
 .feedback-form__consent,
 .feedback-form__status {
-  font-size: 14px;
-  line-height: 22px;
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-caption);
 }
 
 .form-field__input {
@@ -625,8 +645,8 @@ button, input, textarea {
 
 .form-field__error {
   color: var(--color-error);
-  font-size: 14px;
-  line-height: 22px;
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-caption);
 }
 
 .form-field__error:empty {
@@ -663,8 +683,8 @@ button, input, textarea {
 
 .site-footer__copyright {
   color: var(--color-muted);
-  font-size: 14px;
-  line-height: 22px;
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-caption);
 }
 
 .site-footer__sources ul {
@@ -679,11 +699,15 @@ button, input, textarea {
   display: block;
   width: 220px;
   padding: 12px;
-  font-size: 14px;
-  line-height: 22px;
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-caption);
 }
 
-.site-footer .button {
+.site-footer__sources a:hover {
+  color: var(--color-accent);
+}
+
+.site-footer__top {
   width: 180px;
 }
 
