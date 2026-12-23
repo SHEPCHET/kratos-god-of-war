@@ -80,7 +80,7 @@ function initGallery() {
   });
 }
 
-/* Проверка формы без отправки данных: адрес получателя пока не настроен. */
+/* Проверка полей и отправка сообщения через Formspree. */
 function initFeedbackForm() {
   const form = document.querySelector("#feedback-form");
   if (!form) return;
@@ -89,6 +89,7 @@ function initFeedbackForm() {
   const status = form.querySelector(".feedback-form__status");
   const submit = form.querySelector("[type='submit']");
   const touched = new Set();
+  let isSending = false;
 
   function getError(field) {
     const value = field.value.trim();
@@ -135,8 +136,9 @@ function initFeedbackForm() {
     });
   });
 
-  form.addEventListener("submit", (event) => {
+  form.addEventListener("submit", async (event) => {
     event.preventDefault();
+    if (isSending) return;
     let firstInvalid = null;
     fields.forEach((field) => {
       touched.add(field);
@@ -148,12 +150,52 @@ function initFeedbackForm() {
       firstInvalid.focus();
       return;
     }
-    status.dataset.state = "checked";
-    status.textContent = "Поля заполнены верно. Сообщение не отправлено: отправка пока недоступна.";
+    const data = new FormData(form);
+    fields.forEach((field) => data.set(field.name, field.value.trim()));
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 20000);
+    isSending = true;
+    submit.disabled = true;
+    submit.textContent = "Отправляем…";
+    fields.forEach((field) => { field.readOnly = true; });
+    form.setAttribute("aria-busy", "true");
+    status.dataset.state = "sending";
+    status.textContent = "Отправляем сообщение. Подождите немного.";
+
+    try {
+      const response = await fetch(form.action, {
+        method: "POST",
+        body: data,
+        headers: { Accept: "application/json" },
+        signal: controller.signal,
+      });
+      if (!response.ok) {
+        status.dataset.state = "error";
+        status.textContent = response.status === 429
+          ? "Слишком много обращений. Подождите немного и попробуйте снова. Текст сохранён."
+          : "Сервис не принял сообщение. Проверьте поля и попробуйте позже. Текст сохранён.";
+        return;
+      }
+      form.reset();
+      touched.clear();
+      status.dataset.state = "success";
+      status.textContent = "Сообщение отправлено. Спасибо за обратную связь!";
+    } catch (error) {
+      status.dataset.state = "error";
+      status.textContent = error.name === "AbortError"
+        ? "Сервис не ответил вовремя. Текст сохранён. Доставка не подтверждена: повторная отправка может создать копию."
+        : "Не удалось подтвердить отправку. Проверьте подключение к интернету. Текст сохранён.";
+    } finally {
+      clearTimeout(timeoutId);
+      isSending = false;
+      submit.disabled = false;
+      submit.textContent = "Отправить сообщение";
+      fields.forEach((field) => { field.readOnly = false; });
+      form.removeAttribute("aria-busy");
+    }
   });
 
   form.noValidate = true;
-  submit.disabled = false;
 }
 
 initGallery();

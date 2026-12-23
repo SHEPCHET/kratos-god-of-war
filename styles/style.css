@@ -606,7 +606,7 @@ button, input, textarea {
   color: var(--color-error);
 }
 
-.feedback-form__status[data-state="checked"] {
+.feedback-form__status[data-state="success"] {
   color: var(--color-accent);
 }
 

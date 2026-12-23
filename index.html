@@ -294,7 +294,7 @@
               <p>Укажите адрес электронной почты, если хотите получить ответ. Все поля обязательны.</p>
               <p>Форма предназначена для сообщений об учебном сайте. Не отправляйте пароли и другую конфиденциальную информацию.</p>
             </div>
-            <form class="feedback-form" id="feedback-form" method="post" aria-labelledby="contact-title">
+            <form class="feedback-form" id="feedback-form" action="https://formspree.io/f/mbgyppyw" method="post" aria-labelledby="contact-title">
               <div class="form-field">
                 <label class="form-field__label" for="feedback-name">Ваше имя</label>
                 <input class="form-field__input" id="feedback-name" name="name" type="text" placeholder="Как к вам обращаться" autocomplete="name" minlength="2" maxlength="80" required aria-describedby="name-help name-error" />
@@ -313,9 +313,9 @@
                 <small class="form-field__help" id="message-help">От 10 до 2000 символов</small>
                 <small class="form-field__error" id="message-error"></small>
               </div>
-              <p class="feedback-form__consent">Пока доступна только проверка полей. Сообщение не отправляется.</p>
+              <p class="feedback-form__consent">Нажимая «Отправить сообщение», вы передаёте имя, почту и текст сообщения через Formspree для ответа на обращение.</p>
               <p class="feedback-form__status" id="feedback-status" role="status" aria-live="polite"></p>
-              <button class="button feedback-form__submit" type="submit" disabled>Проверить сообщение</button>
+              <button class="button feedback-form__submit" type="submit">Отправить сообщение</button>
             </form>
           </div>
         </div>
