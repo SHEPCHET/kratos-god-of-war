@@ -241,4 +241,39 @@
   .site-footer__sources a {
     width: 100%;
   }
+
+  .lightbox {
+    width: calc(100% - 32px);
+    max-height: calc(100dvh - 32px);
+    padding: 16px;
+  }
+
+  .lightbox__header {
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .lightbox .button {
+    min-height: 44px;
+    padding: 8px 12px;
+  }
+
+  .lightbox__title {
+    font-size: 20px;
+    line-height: 28px;
+  }
+
+  .lightbox__image {
+    height: min(45dvh, 350px);
+  }
+
+  .lightbox__navigation {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .lightbox__counter {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
 }
