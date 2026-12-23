@@ -87,6 +87,13 @@ button, input, textarea {
   scroll-margin-top: 24px;
 }
 
+/* Нативные якоря с плавным переходом только при разрешённых анимациях. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 .container {
   width: min(var(--content-width), calc(100% - 64px));
   margin-inline: auto;

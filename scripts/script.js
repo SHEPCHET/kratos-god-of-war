@@ -1,5 +1,53 @@
 "use strict";
 
+/* Раскрывающееся меню сохраняет базовую работу и без JavaScript. */
+function initNavigation() {
+  const menu = document.querySelector(".site-header__mobile-menu");
+  if (!menu) return;
+  const toggle = menu.querySelector("summary");
+  const desktop = window.matchMedia("(min-width: 1101px)");
+
+  function closeMenu(returnFocus = false) {
+    if (!menu.open) return;
+    menu.open = false;
+    if (returnFocus) toggle.focus({ preventScroll: true });
+  }
+
+  menu.addEventListener("click", (event) => {
+    const link = event.target.closest("a[href^='#']");
+    if (!link || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    closeMenu();
+    // Обычный якорь сохраняет URL, историю и прокрутку браузера.
+    const target = document.getElementById(link.hash.slice(1));
+    if (target) {
+      const hadTabIndex = target.hasAttribute("tabindex");
+      if (!hadTabIndex) {
+        target.setAttribute("tabindex", "-1");
+        target.addEventListener("blur", () => target.removeAttribute("tabindex"), { once: true });
+      }
+      requestAnimationFrame(() => target.focus({ preventScroll: true }));
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || !menu.open || document.querySelector("dialog[open]")) return;
+    event.preventDefault();
+    closeMenu(true);
+  });
+
+  document.addEventListener("pointerdown", (event) => {
+    if (!menu.contains(event.target)) closeMenu();
+  });
+
+  menu.addEventListener("focusout", (event) => {
+    if (event.relatedTarget && !menu.contains(event.relatedTarget)) closeMenu();
+  });
+
+  desktop.addEventListener("change", (event) => {
+    if (event.matches) closeMenu();
+  });
+}
+
 /* Просмотр фотографий: нативное модальное окно удерживает фокус внутри. */
 function initGallery() {
   const links = Array.from(document.querySelectorAll("[data-gallery-item]"));
@@ -198,5 +246,6 @@ function initFeedbackForm() {
   form.noValidate = true;
 }
 
+initNavigation();
 initGallery();
 initFeedbackForm();
