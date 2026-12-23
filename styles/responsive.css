@@ -158,6 +158,10 @@
     object-position: 44% center;
   }
 
+  .hero__video {
+    object-position: 68% center;
+  }
+
   .site-header {
     gap: 16px;
   }
@@ -184,8 +188,17 @@
     width: 100%;
   }
 
-  .hero__note {
+  .hero__bottom {
+    align-items: flex-start;
     margin-top: 32px;
+  }
+
+  .hero__video-toggle {
+    width: 100px;
+    min-height: 44px;
+    padding: 8px;
+    font-size: 14px;
+    line-height: 22px;
   }
 
   .character__switcher .button {

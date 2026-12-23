@@ -1,5 +1,106 @@
 "use strict";
 
+/* Фоновое видео загружается только при показе первого экрана. */
+function initHeroVideo() {
+  const hero = document.querySelector(".hero");
+  const video = document.querySelector("#hero-video");
+  const button = document.querySelector(".hero__video-toggle");
+  if (!hero || !video || !button) return;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let allowed = !reducedMotion.matches && !navigator.connection?.saveData;
+  let visible = false;
+  let userPaused = false;
+  let loaded = false;
+  let played = false;
+  let pending = false;
+  let failed = false;
+  const initialTarget = document.getElementById(window.location.hash.slice(1));
+  let waitingForAnchor = initialTarget && initialTarget !== hero && !hero.contains(initialTarget);
+
+  function canPlay() {
+    return visible && !waitingForAnchor && !document.hidden && allowed && !userPaused && !failed;
+  }
+
+  function updateButton() {
+    const playing = !video.paused;
+    button.textContent = playing ? "Пауза" : played ? "Продолжить" : "Включить видео";
+    button.setAttribute("aria-label", playing ? "Приостановить фоновое видео" : "Включить фоновое видео");
+  }
+
+  async function play() {
+    if (pending || failed || !video.paused) return;
+    if (!loaded) {
+      video.src = video.dataset.src;
+      video.load();
+      loaded = true;
+    }
+    pending = true;
+    let interrupted = false;
+    try {
+      await video.play();
+      played = true;
+    } catch (error) {
+      if (error.name === "NotAllowedError") allowed = false;
+      interrupted = error.name === "AbortError";
+    } finally {
+      pending = false;
+      updateButton();
+      if (interrupted && canPlay()) play();
+    }
+  }
+
+  function updatePlayback() {
+    if (!canPlay()) video.pause();
+    else play();
+    updateButton();
+  }
+
+  function showPoster() {
+    failed = true;
+    video.pause();
+    video.classList.remove("hero__video--ready");
+    button.hidden = true;
+  }
+
+  button.hidden = false;
+  video.muted = true;
+  button.addEventListener("click", () => {
+    waitingForAnchor = false;
+    if (!video.paused || pending) userPaused = true;
+    else {
+      userPaused = false;
+      allowed = true;
+    }
+    updatePlayback();
+  });
+  video.addEventListener("playing", () => {
+    if (!canPlay()) video.pause();
+    else video.classList.add("hero__video--ready");
+    updateButton();
+  });
+  video.addEventListener("pause", updateButton);
+  video.addEventListener("error", showPoster);
+  document.addEventListener("visibilitychange", updatePlayback);
+  window.addEventListener("hashchange", () => {
+    if (!window.location.hash || window.location.hash === "#top") {
+      waitingForAnchor = false;
+      updatePlayback();
+    }
+  });
+  reducedMotion.addEventListener("change", () => {
+    allowed = !reducedMotion.matches && !navigator.connection?.saveData;
+    if (reducedMotion.matches) video.classList.remove("hero__video--ready");
+    updatePlayback();
+  });
+
+  const observer = new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting && entry.intersectionRatio >= 0.1;
+    if (!visible) waitingForAnchor = false;
+    updatePlayback();
+  }, { threshold: [0, 0.1] });
+  observer.observe(hero);
+}
+
 /* Раскрывающееся меню сохраняет базовую работу и без JavaScript. */
 function initNavigation() {
   const menu = document.querySelector(".site-header__mobile-menu");
@@ -246,6 +347,7 @@ function initFeedbackForm() {
   form.noValidate = true;
 }
 
+initHeroVideo();
 initNavigation();
 initGallery();
 initFeedbackForm();

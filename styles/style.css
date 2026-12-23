@@ -199,6 +199,7 @@ button, input, textarea {
 }
 
 .hero__poster,
+.hero__video,
 .hero::after {
   position: absolute;
   inset: 0;
@@ -207,14 +208,29 @@ button, input, textarea {
   z-index: -1;
 }
 
-.hero__poster {
+.hero__poster,
+.hero__video {
   object-fit: cover;
   object-position: center;
+}
+
+.hero__video {
+  opacity: 0;
+  filter: brightness(0.65) saturate(0.55);
+}
+
+.hero__video--ready {
+  opacity: 1;
 }
 
 .hero::after {
   content: "";
   background: linear-gradient(90deg, rgb(11 17 25 / 28%), var(--color-background));
+}
+
+.hero:has(.hero__video--ready)::after {
+  background: linear-gradient(90deg, rgb(11 17 25 / 78%), rgb(11 17 25 / 25%)),
+    linear-gradient(rgb(29 57 83 / 40%), rgb(11 17 25 / 50%));
 }
 
 .hero__container {
@@ -296,8 +312,20 @@ button, input, textarea {
   width: 260px;
 }
 
-.hero__note {
+.hero__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
   margin-top: 48px;
+}
+
+.hero__video-toggle {
+  width: 180px;
+  flex-shrink: 0;
+}
+
+.hero__note {
   color: var(--color-muted);
   font-size: 14px;
   line-height: 22px;

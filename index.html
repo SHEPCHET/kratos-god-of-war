@@ -8,9 +8,9 @@
       content="История Кратоса, его союзники, оружие и образ в God of War (2018). Знакомство с героем перед God of War Ragnarök без спойлеров её сюжета."
     />
     <title>Кратос: история и образ в God of War</title>
-    <link rel="stylesheet" href="styles/style.css" />
-    <link rel="stylesheet" href="styles/responsive.css" />
-    <script src="scripts/script.js" defer></script>
+    <link rel="stylesheet" href="styles/style.css?v=2" />
+    <link rel="stylesheet" href="styles/responsive.css?v=2" />
+    <script src="scripts/script.js?v=2" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Перейти к содержимому</a>
@@ -24,6 +24,7 @@
         height="900"
         fetchpriority="high"
       />
+      <video class="hero__video" id="hero-video" data-src="assets/video/jormungandr.mp4" poster="assets/images/hero.webp" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
       <div class="container hero__container">
         <div class="site-header">
           <a class="brand" href="#top" aria-label="Кратос: на главную">
@@ -63,7 +64,10 @@
           </p>
           <a class="button" href="#character">Начать путешествие</a>
         </div>
-        <p class="hero__note">GOD OF WAR (2018)<br />Без сюжетных спойлеров Ragnarök</p>
+        <div class="hero__bottom">
+          <p class="hero__note">GOD OF WAR (2018)<br />Без сюжетных спойлеров Ragnarök</p>
+          <button class="button button--secondary hero__video-toggle" type="button" aria-controls="hero-video" hidden>Включить видео</button>
+        </div>
       </div>
     </header>
 
@@ -333,7 +337,7 @@
           <ul>
             <li><a href="https://www.playstation.com/en-us/games/god-of-war/" target="_blank" rel="noopener noreferrer">PlayStation</a></li>
             <li><a href="https://godofwar.fandom.com/wiki/Kratos" target="_blank" rel="noopener noreferrer">God of War Wiki</a></li>
-            <li><a href="assets/images/sources.json">Авторы изображений</a></li>
+            <li><a href="assets/images/sources.json">Источники изображений и видео</a></li>
           </ul>
         </nav>
         <a class="button button--secondary" href="#top">К началу</a>
