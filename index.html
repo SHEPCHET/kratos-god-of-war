@@ -38,16 +38,19 @@
               <li><a class="site-nav__link" href="#contact">Связаться</a></li>
             </ul>
           </nav>
-          <button
-            class="button button--secondary site-header__menu-toggle"
-            type="button"
-            aria-expanded="false"
-            aria-controls="primary-navigation"
-            data-menu-toggle
-            hidden
-          >
-            Меню
-          </button>
+          <details class="site-header__mobile-menu">
+            <summary class="button button--secondary site-header__menu-toggle">Меню</summary>
+            <nav class="mobile-nav" aria-label="Навигация на узком экране">
+              <ul class="mobile-nav__list">
+                <li><a class="mobile-nav__link" href="#character">Персонаж</a></li>
+                <li><a class="mobile-nav__link" href="#biography">Биография</a></li>
+                <li><a class="mobile-nav__link" href="#entourage">Окружение</a></li>
+                <li><a class="mobile-nav__link" href="#weapons">Оружие</a></li>
+                <li><a class="mobile-nav__link" href="#gallery">Галерея</a></li>
+                <li><a class="mobile-nav__link" href="#contact">Связаться</a></li>
+              </ul>
+            </nav>
+          </details>
         </div>
 
         <div class="hero__content">

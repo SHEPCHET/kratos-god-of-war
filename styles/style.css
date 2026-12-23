@@ -223,6 +223,10 @@ button, input, textarea {
   padding-block: 24px;
 }
 
+.site-header__mobile-menu {
+  display: none;
+}
+
 .brand {
   display: inline-flex;
   flex-direction: column;

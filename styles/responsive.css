@@ -1,1 +1,244 @@
-/* Адаптивные стили разделов. */
+/* Планшет: макет 834 px и промежуточные размеры. */
+@media (max-width: 1100px) {
+  :root {
+    --space-section: 64px;
+  }
+
+  .container {
+    width: calc(100% - 128px);
+  }
+
+  .hero,
+  .hero__container {
+    min-height: 1000px;
+  }
+
+  .hero__content {
+    padding-top: 270px;
+  }
+
+  .hero__description,
+  .section__intro {
+    font-size: 16px;
+    line-height: 26px;
+  }
+
+  .site-header {
+    position: relative;
+  }
+
+  .site-header > .site-nav {
+    display: none;
+  }
+
+  .site-header__mobile-menu {
+    display: block;
+  }
+
+  .site-header__menu-toggle {
+    width: 108px;
+    list-style: none;
+  }
+
+  .site-header__menu-toggle::-webkit-details-marker {
+    display: none;
+  }
+
+  .site-header__mobile-menu[open] > summary {
+    border-color: var(--color-accent);
+    background: var(--color-surface);
+  }
+
+  .mobile-nav {
+    position: absolute;
+    top: calc(100% - 8px);
+    right: 0;
+    z-index: 5;
+    width: min(390px, 100%);
+    padding: 16px;
+    border: 1px solid var(--color-muted);
+    border-radius: var(--radius);
+    background: var(--color-background);
+    box-shadow: 0 16px 40px rgb(0 0 0 / 40%);
+  }
+
+  .mobile-nav__list {
+    display: grid;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .mobile-nav__link {
+    display: block;
+    padding: 12px 16px;
+    border-radius: var(--radius);
+    text-decoration: none;
+  }
+
+  .mobile-nav__link:hover {
+    background: var(--color-surface);
+    color: var(--color-accent);
+  }
+
+  .character__profile {
+    grid-template-columns: minmax(0, 284px) minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .character__portrait {
+    height: 540px;
+  }
+
+  .character__dossier h3,
+  .contact__description h3 {
+    font-size: 32px;
+    line-height: 40px;
+  }
+
+  .biography__content,
+  .contact__content {
+    grid-template-columns: 36% minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  .contact__content {
+    gap: 48px;
+  }
+
+  .entourage__scene img {
+    height: 340px;
+  }
+
+  .weapons__cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gallery__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .gallery__image {
+    height: 210px;
+  }
+
+  .site-footer__sources ul {
+    flex-wrap: wrap;
+  }
+
+  .site-footer__sources a {
+    width: auto;
+  }
+}
+
+/* Телефон: макет 390 px, включая небольшие экраны от 320 px. */
+@media (max-width: 700px) {
+  :root {
+    --space-section: 48px;
+  }
+
+  .container {
+    width: calc(100% - 48px);
+  }
+
+  h3,
+  .section__title {
+    font-size: 32px;
+    line-height: 40px;
+  }
+
+  .hero,
+  .hero__container {
+    min-height: 844px;
+  }
+
+  .hero__poster {
+    object-position: 44% center;
+  }
+
+  .site-header {
+    gap: 16px;
+  }
+
+  .hero__content {
+    width: 100%;
+    padding-top: 180px;
+  }
+
+  .hero__title {
+    font-size: 56px;
+    line-height: 64px;
+  }
+
+  .hero__tagline {
+    font-size: 24px;
+    line-height: 32px;
+  }
+
+  .hero__content .button,
+  .gallery__trailer,
+  .feedback-form__submit,
+  .site-footer .button {
+    width: 100%;
+  }
+
+  .hero__note {
+    margin-top: 32px;
+  }
+
+  .character__switcher .button {
+    min-width: 0;
+    flex: 1;
+    padding-inline: 12px;
+  }
+
+  .character__profile,
+  .biography__content,
+  .contact__content,
+  .entourage__cards,
+  .gallery__list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .character__portrait {
+    height: 350px;
+  }
+
+  .character__facts {
+    gap: 16px;
+  }
+
+  .entourage__scene img {
+    height: 230px;
+  }
+
+  .gallery__image {
+    height: 224px;
+  }
+
+  .fact-card__title {
+    font-size: 24px;
+    line-height: 32px;
+  }
+
+  .form-field__input {
+    min-width: 0;
+  }
+
+  .site-footer__sources,
+  .site-footer__sources ul {
+    width: 100%;
+  }
+
+  .site-footer__sources ul {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .site-footer__sources a {
+    width: 100%;
+  }
+}
