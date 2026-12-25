@@ -26,10 +26,6 @@ function initHeroVideo() {
   function updateButton() {
     const playing = !video.paused;
     button.textContent = playing ? "Пауза" : played ? "Продолжить" : "Включить видео";
-    button.setAttribute(
-      "aria-label",
-      playing ? "Приостановить фоновое видео" : "Включить фоновое видео",
-    );
   }
 
   async function play() {
