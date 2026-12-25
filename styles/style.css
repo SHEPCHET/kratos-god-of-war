@@ -408,7 +408,7 @@ textarea {
 .character__portrait--norse img {
   width: 225%;
   max-width: none;
-  object-position: left center;
+  object-position: left top;
 }
 
 .character__dossier {
