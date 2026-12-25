@@ -1,7 +1,7 @@
 /* Шрифты и переменные палитры «Ледяной туман». */
 @font-face {
   font-family: Manrope;
-  src: url("../assets/fonts/Manrope.ttf") format("truetype");
+  src: url("../assets/fonts/Manrope.woff2") format("woff2");
   font-style: normal;
   font-weight: 200 800;
   font-display: swap;
@@ -9,7 +9,7 @@
 
 @font-face {
   font-family: Oswald;
-  src: url("../assets/fonts/Oswald.ttf") format("truetype");
+  src: url("../assets/fonts/Oswald.woff2") format("woff2");
   font-style: normal;
   font-weight: 200 700;
   font-display: swap;
