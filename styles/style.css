@@ -540,13 +540,12 @@ textarea {
 .gallery__image--atreus {
   width: 200%;
   max-width: none;
-  object-fit: fill;
-  object-position: left center;
+  object-position: left top;
   clip-path: inset(0 50% 0 0 round var(--radius));
 }
 
 .gallery__image--freya {
-  object-fit: contain;
+  object-position: 45% 35%;
 }
 
 .gallery__caption {
